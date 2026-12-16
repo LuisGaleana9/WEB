@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const mysql = require('mysql2/promise');
 const cors = require('cors');
@@ -7,20 +8,20 @@ const saltRounds = 10;
 
 
 const app = express();
-const PORT = 8080;
+const PORT = process.env.PORT || 8080;
 
 // Middleware para permitir CORS y parsear JSON
 app.use(cors({
-    origin: 'http://localhost:5173'
+    origin: process.env.CORS_ORIGIN || 'http://localhost:5173'
 }));
 app.use(express.json());
 
 // Conexión a la base de datos MySQL
 const pool = mysql.createPool({
-    host: '127.0.0.1',
-    user: 'root',
-    password: 'dldandld', 
-    database: 'sistemas_bombeo',
+    host: process.env.DB_HOST || '127.0.0.1',
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME || 'sistemas_bombeo',
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
